@@ -83,7 +83,7 @@ First and foremost, no object will ever be defined with the JS inline `{...}`. N
 
 ```
 
-    declare luke as follows:
+    declare luke as properties:
         firstName: "Luke"
         lastName: "Skywalker"
         role: "Jedi"
@@ -91,7 +91,7 @@ First and foremost, no object will ever be defined with the JS inline `{...}`. N
 
 ```
 
-Very straightforward, aside from the fact that it adds a new keyword `follows`. `follows` is only used for object declaration, and this is the only way objects can be declared. End of story.
+Very straightforward, aside from the fact that it adds a new keyword `properties`. `properties` is only used for object declaration, and this is the only way objects can be declared. End of story.
 
 #### If Statements
 
@@ -141,6 +141,7 @@ Moving right into it:
     +, -, *, /
     mod
     ^
+    -
 
 ```
 
@@ -186,3 +187,29 @@ Let's just list out the accepted literals:
 
 
 No regex literals here. I'm still debating whether to include them at all. They don't ever read well. Not unless you know regexes, that is.
+
+
+#### Property Accessors
+
+I'm actually going to allow property accessors to stay as they are in ES5. Only because another way that is both concise and clear isn't yet known to me, and I'm actually quite content with how they look right now. If the code is written well, it should be possible to reason out what it is. Example:
+
+
+```
+
+    type Person:
+        Creator needs (height, name = "Unnamed"):
+            this.height = height
+            this.name = name
+
+    declare phil as new Person(height = 10, name = "Phil")
+
+    Output with (text = "$(phil.name)'s height is $(phil.height)")
+
+    declare list = ["row", "row", "row", "your", "boat"]
+
+    foreach (index of list):
+        Output with (text = "list[$(index)] = $(list[index])")
+
+```
+
+Nothing complicated. It should be worth noting that for now, I've stripped the possibility for whitespaced multi-tiered objects. Any object defined with whitespace cannot have further whitespace objects within it. For now. It somewhat ruins certain keywords. 
