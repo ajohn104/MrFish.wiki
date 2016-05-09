@@ -18,6 +18,19 @@ Initial Discussion - Here will be a short discussion of what exactly my language
 
 Design Decisions - Here will be a lengthy consideration of nearly all aspects of the language and what various options exists for each.
 
-Compiler Design - Here will be a structured journal of each part of the compiler and any difficulties I encountered while creating each.
 
-Final Reflections - Here will be an short observation on how the language turned out, specifically concerning how effectively it spurs the formation of comprehensible code.
+
+## Reflections
+
+Overall, this actually felt like a success. The language visually seems understandable, and the decision to force named parameters at all times removes ambiguities like "new Circle(1, 0, -3, 'red')" and transforms them into extremely clear code like "new Circle with (radius = 1, x = 0, y = -3, color = 'red')". I'm quite confident on that front. Also, the whitespacing lends well to the language, along with the complete annhilation of semicolons and curly braces. There are no inline objects, as well as no nested objects (at least not ones defined in one expression) meaning programmers MUST create code that doesn't form extremely complex examples. To a certain extent, it did come out as something that one might learn easily enough, but I still stand by the fact that it is restrictive in the sense that it _must_ be to refrain from ambiguity, and for that reason ceases to be the easier language in the world to learn. But that was never the point. The point was to create a language that's easy to read, and I did that.
+
+Chronology:
+
+Step 1) Initial Language Design ... 1.5 weeks
+Step 2) Grammar Creation ... 1 week
+Step 3) Scanner Creation ... 1 week
+Step 4) Scanner Tests ... 0.5 weeks
+Step 5) Parser Definition/Creation ... 2 weeks
+Step 6) Parser Tests ... 1 week
+Step 7) Code Generation ... 2 weeks
+Step 8) Code Tests ... 3 weeks
